@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Keep report reads and writes behind TanStack Start server functions, and load privileged database clients only inside handlers, so sensitive submissions stay off the public client.
