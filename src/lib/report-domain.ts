@@ -93,14 +93,14 @@ const impactFields = z.object({
   impact_explanation: z.string().trim().max(1500).optional(),
 });
 
-const reporterFields = z
-  .object({
+const reporterFields = z.object({
     reporter_mode: z.enum(["anonymous", "pseudonym"]),
     reporter_pseudonym: z.string().trim().max(60).optional(),
     good_faith_consent: z.literal(true, { error: "Confirm that you are submitting in good faith." }),
     privacy_consent: z.literal(true, { error: "Confirm that you understand the privacy notice." }),
-  })
-  .superRefine((value, context) => {
+  });
+
+const reporterStepSchema = reporterFields.superRefine((value, context) => {
     if (value.reporter_mode === "pseudonym" && !value.reporter_pseudonym) {
       context.addIssue({
         code: "custom",
@@ -110,12 +110,12 @@ const reporterFields = z
     }
   });
 
-export const reportStepSchemas = [locationFields, descriptionFields, impactFields, reporterFields] as const;
+export const reportStepSchemas = [locationFields, descriptionFields, impactFields, reporterStepSchema] as const;
 
 export const reportSubmissionSchema = locationFields
   .extend(descriptionFields.shape)
   .extend(impactFields.shape)
-  .extend(reporterFields.innerType().shape)
+  .extend(reporterFields.shape)
   .superRefine((value, context) => {
     if (
       value.categories.includes("Other harmful traditional practices") &&
