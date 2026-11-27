@@ -20,6 +20,15 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  errorComponent: () => (
+    <TraditionWatchShell>
+      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+        <h1 className="font-display text-3xl text-foreground">The public record is unavailable right now.</h1>
+        <p className="mt-3 text-muted-foreground">Please try again in a moment.</p>
+      </section>
+    </TraditionWatchShell>
+  ),
+  notFoundComponent: () => <div className="min-h-screen bg-background" />,
   component: HomePage,
 });
 
