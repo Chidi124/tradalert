@@ -276,7 +276,7 @@ function ReportPage() {
                     <Input id="enforced-by" value={form.enforced_by} onChange={(event) => update("enforced_by", event.target.value)} maxLength={800} />
                   </Field>
                   <Field id="voluntary-status" label="Is it compulsory or voluntary?">
-                    <Select value={form.voluntary_status} onValueChange={(value) => update("voluntary_status", value as ReportDraft["voluntary_status"])}>
+                    <Select value={form.voluntary_status ?? "uncertain"} onValueChange={(value) => update("voluntary_status", value as ReportDraft["voluntary_status"])}>
                       <SelectTrigger id="voluntary-status"><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="compulsory">Compulsory</SelectItem>
