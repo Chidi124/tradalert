@@ -16,7 +16,7 @@ async function hashFingerprint(value: string): Promise<string> {
 }
 
 export const submitCommunityReport = createServerFn({ method: "POST" })
-  .inputValidator((input) => reportSubmissionSchema.parse(input))
+  .validator((input) => reportSubmissionSchema.parse(input))
   .handler(async ({ data }) => {
     const origin = getRequestHeader("origin");
     const host = getRequestHeader("host");
@@ -53,7 +53,7 @@ export const submitCommunityReport = createServerFn({ method: "POST" })
   });
 
 export const getCommunityReportStatus = createServerFn({ method: "POST" })
-  .inputValidator((input) => referenceSchema.parse(input))
+  .validator((input) => referenceSchema.parse(input))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: rows, error } = await supabaseAdmin.rpc("get_report_status", {

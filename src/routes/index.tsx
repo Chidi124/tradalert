@@ -46,7 +46,7 @@ function HomePage() {
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 -z-10 bg-brand/80" aria-hidden="true" />
-        <div className="mx-auto grid min-h-[27rem] w-full max-w-7xl content-center gap-10 px-4 py-14 sm:px-6 md:min-h-[32rem] md:grid-cols-[minmax(0,1.2fr)_minmax(15rem,0.8fr)] md:items-center lg:px-8">
+        <div className="mx-auto grid min-h-[27rem] w-full max-w-7xl content-center gap-10 px-4 py-10 sm:px-6 sm:py-14 md:min-h-[32rem] md:grid-cols-[minmax(0,1.2fr)_minmax(15rem,0.8fr)] md:items-center lg:px-8">
           <div className="max-w-3xl">
             <p className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase text-gold">
               <span className="size-2 rounded-full bg-gold" aria-hidden="true" />
@@ -73,7 +73,7 @@ function HomePage() {
             </div>
           </div>
 
-          <div className="max-w-sm border-l border-brand-foreground/40 pl-5 md:justify-self-end">
+          <div className="hidden max-w-sm border-l border-brand-foreground/40 pl-5 md:block md:justify-self-end">
             <p className="font-display text-2xl leading-snug">
               “Your report can help strengthen advocacy and protect dignity.”
             </p>

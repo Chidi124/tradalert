@@ -78,8 +78,8 @@ function FilterSelect({
   return (
     <div className="grid min-w-0 gap-2">
       <label htmlFor={id} className="text-xs font-semibold text-muted-foreground">{label}</label>
-      <Select value={value || "all"} onValueChange={(next) => onChange(next === "all" ? "" : next)}>
-        <SelectTrigger id={id}><SelectValue /></SelectTrigger>
+      <Select value={value} onValueChange={(next) => onChange(next === "all" ? "" : next)}>
+        <SelectTrigger id={id}><SelectValue placeholder={`All ${label.toLowerCase()}s`} /></SelectTrigger>
         <SelectContent>
           <SelectItem value="all">All {label.toLowerCase()}s</SelectItem>
           {options.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}
