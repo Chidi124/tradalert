@@ -15,6 +15,13 @@
       "when": 1796050512266,
       "tag": "0001_fix_report_intake_validation",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796186999915,
+      "tag": "0002_add_admin_roles_for_report_review",
+      "breakpoints": true
     }
   ]
 }

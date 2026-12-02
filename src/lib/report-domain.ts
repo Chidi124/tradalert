@@ -42,6 +42,26 @@ export const PRACTICE_STATUS_OPTIONS = [
   { value: "uncertain", label: "Uncertain" },
 ] as const;
 
+export const REPORT_REVIEW_STATUSES = [
+  "unreviewed",
+  "under_review",
+  "community_supported",
+  "independently_verified",
+  "disputed",
+  "historical",
+  "insufficient_information",
+  "rejected",
+] as const;
+
+export const PUBLISHABLE_REVIEW_STATUSES = [
+  "community_supported",
+  "independently_verified",
+  "disputed",
+  "historical",
+] as const;
+
+export type ReportReviewStatus = (typeof REPORT_REVIEW_STATUSES)[number];
+
 export const COMMUNITY_SCOPE_OPTIONS = [
   { value: "across_community", label: "Common across the community" },
   { value: "some_groups", label: "Limited to some families or groups" },
@@ -58,6 +78,42 @@ export const REVIEW_STATUS_LABELS: Record<string, string> = {
   insufficient_information: "More information needed",
   rejected: "Not published",
 };
+
+const publishableReviewStatusSet = new Set<string>(PUBLISHABLE_REVIEW_STATUSES);
+
+export const adminReviewSubmissionSchema = z.object({
+  report_id: z.string().uuid("Choose a valid report."),
+  review_status: z.enum(REPORT_REVIEW_STATUSES),
+  publication_approved: z.boolean(),
+  moderation_note: z.string().trim().max(2000).optional(),
+  public_title: z.string().trim().max(160).optional(),
+  public_summary: z.string().trim().max(4000).optional(),
+  public_community: z.string().trim().max(120).optional(),
+}).superRefine((value, context) => {
+  if (!value.publication_approved) return;
+
+  if (!value.public_title) {
+    context.addIssue({
+      code: "custom",
+      path: ["public_title"],
+      message: "Add a public title before approving publication.",
+    });
+  }
+  if (!value.public_summary) {
+    context.addIssue({
+      code: "custom",
+      path: ["public_summary"],
+      message: "Add a public summary before approving publication.",
+    });
+  }
+  if (!publishableReviewStatusSet.has(value.review_status)) {
+    context.addIssue({
+      code: "custom",
+      path: ["review_status"],
+      message: "Choose a review status that can be published.",
+    });
+  }
+});
 
 export const NIGERIAN_STATES = Object.keys(nigeriaLgas).sort((a, b) => a.localeCompare(b));
 

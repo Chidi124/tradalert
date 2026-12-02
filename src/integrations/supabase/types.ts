@@ -20,6 +20,7 @@ export type Database = {
           submission_count: number
           window_started_at: string
         }
+        ComputedFields: never
         Insert: {
           fingerprint_hash: string
           submission_count?: number
@@ -69,6 +70,7 @@ export type Database = {
           voluntary_status: string | null
           what_happens: string | null
         }
+        ComputedFields: never
         Insert: {
           affected_people?: string | null
           categories: string[]
@@ -143,6 +145,25 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -156,8 +177,15 @@ export type Database = {
           review_status: string
         }[]
       }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       list_public_cases: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           categories: string[]
           community_name: string
@@ -177,7 +205,7 @@ export type Database = {
       }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -304,6 +332,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const
