@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as ReportRouteImport } from './routes/report'
 import { Route as ReportStatusRouteImport } from './routes/report-status'
@@ -18,6 +19,11 @@ import { Route as CasesReferenceRouteImport } from './routes/cases.$reference'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExploreRoute = ExploreRouteImport.update({
@@ -43,6 +49,7 @@ const CasesReferenceRoute = CasesReferenceRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/explore': typeof ExploreRoute
   '/report': typeof ReportRoute
   '/report-status': typeof ReportStatusRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/explore': typeof ExploreRoute
   '/report': typeof ReportRoute
   '/report-status': typeof ReportStatusRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/explore': typeof ExploreRoute
   '/report': typeof ReportRoute
   '/report-status': typeof ReportStatusRoute
@@ -66,12 +75,24 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/explore' | '/report' | '/report-status' | '/cases/$reference'
+    | '/'
+    | '/admin'
+    | '/explore'
+    | '/report'
+    | '/report-status'
+    | '/cases/$reference'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/explore' | '/report' | '/report-status' | '/cases/$reference'
+  to:
+    | '/'
+    | '/admin'
+    | '/explore'
+    | '/report'
+    | '/report-status'
+    | '/cases/$reference'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/explore'
     | '/report'
     | '/report-status'
@@ -80,6 +101,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   ExploreRoute: typeof ExploreRoute
   ReportRoute: typeof ReportRoute
   ReportStatusRoute: typeof ReportStatusRoute
@@ -93,6 +115,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/explore': {
@@ -128,6 +157,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   ExploreRoute: ExploreRoute,
   ReportRoute: ReportRoute,
   ReportStatusRoute: ReportStatusRoute,

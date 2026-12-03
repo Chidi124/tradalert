@@ -51,10 +51,6 @@ const pageSize = 50;
 const reportFields =
   "id,reference_code,country,state_name,lga_name,community_name,specific_location,community_scope,practice_name,description,what_happens,affected_people,enforced_by,voluntary_status,refusal_consequences,frequency,practice_status,categories,other_category,impacts,impact_explanation,reporter_mode,reporter_pseudonym,review_status,moderation_note,public_title,public_summary,public_community,publication_approved,created_at,updated_at";
 
-async function callerIsAdmin(supabase: Parameters<Parameters<typeof requireSupabaseAuth>[0]>[0] extends never ? never : never, _userId: string) {
-  return false;
-}
-
 export const getAdminReviewQueue = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input) => queueInputSchema.parse(input))

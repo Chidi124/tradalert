@@ -32,3 +32,4 @@ use the editor.
 ## Application architecture
 
 - Keep report reads and writes behind TanStack Start server functions, and load privileged database clients only inside handlers, so sensitive submissions stay off the public client.
+- Protect administrator report review with server functions that recheck the signed-in user's separate database role before loading privileged report data.
