@@ -185,21 +185,25 @@ function AdminReviewPage() {
     event.preventDefault();
     setLoginError("");
     setIsSigningIn(true);
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: loginEmail.trim(),
-      password,
-    });
-    setIsSigningIn(false);
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: loginEmail.trim(),
+        password,
+      });
+      if (error || !data.session) {
+        setLoginError("Sign-in was unsuccessful. Check your email and password, then try again.");
+        return;
+      }
 
-    if (error || !data.session) {
+      setAuthEmail(data.user.email ?? loginEmail.trim());
+      setPassword("");
+      setAccess("loading");
+      await loadQueue(0, true);
+    } catch {
       setLoginError("Sign-in was unsuccessful. Check your email and password, then try again.");
-      return;
+    } finally {
+      setIsSigningIn(false);
     }
-
-    setAuthEmail(data.user.email ?? loginEmail.trim());
-    setPassword("");
-    setAccess("loading");
-    await loadQueue(0, true);
   }
 
   async function handleSignOut() {

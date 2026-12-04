@@ -3,10 +3,7 @@ import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Tables } from "@/integrations/supabase/types";
-import {
-  adminReviewSubmissionSchema,
-  PUBLISHABLE_REVIEW_STATUSES,
-} from "@/lib/report-domain";
+import { adminReviewSubmissionSchema } from "@/lib/report-domain";
 
 export type AdminReviewReport = Pick<
   Tables<"reports">,
