@@ -9,6 +9,7 @@ const navigation = [
   { to: "/report", label: "Report a practice" },
   { to: "/explore", label: "Explore cases" },
   { to: "/report-status", label: "Check a report" },
+  { to: "/admin", label: "Admin" },
 ] as const;
 
 export function TraditionWatchShell({ children }: { children: ReactNode }) {

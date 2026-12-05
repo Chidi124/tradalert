@@ -5,6 +5,7 @@
 - [x] Validate required report details and consent; apply database-backed submission limits and test the key reporting rules.
 - [x] Check page metadata, mobile/desktop rendering, route behavior, and preview build status.
 - [x] Add an admin-only report review page with role-checked approval and publication controls.
-- [ ] Grant the admin role to the approved account after its email address is provided.
+- [x] Add an Admin link to the desktop and mobile navigation.
+- [ ] Finish administrator account setup after the user chooses a registration path; the email is not registered yet.
 
 Account decision: sign-in accounts only; do not create user profile data.
