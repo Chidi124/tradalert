@@ -6,6 +6,6 @@
 - [x] Check page metadata, mobile/desktop rendering, route behavior, and preview build status.
 - [x] Add an admin-only report review page with role-checked approval and publication controls.
 - [x] Add an Admin link to the desktop and mobile navigation.
-- [ ] Finish administrator account setup after the user chooses a registration path; the email is not registered yet.
+- [x] Grant the admin role to the registered administrator account.
 
 Account decision: sign-in accounts only; do not create user profile data.
