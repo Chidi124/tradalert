@@ -14,6 +14,70 @@ export type Database = {
   }
   public: {
     Tables: {
+      case_audit_submission_limits: {
+        Row: {
+          fingerprint_hash: string
+          submission_count: number
+          window_started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          fingerprint_hash: string
+          submission_count?: number
+          window_started_at: string
+        }
+        Update: {
+          fingerprint_hash?: string
+          submission_count?: number
+          window_started_at?: string
+        }
+        Relationships: []
+      }
+      case_audit_submissions: {
+        Row: {
+          case_reference_code: string
+          contribution_type: string
+          created_at: string
+          id: string
+          message: string | null
+          moderation_note: string | null
+          review_status: string
+          reviewed_at: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          case_reference_code: string
+          contribution_type: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          moderation_note?: string | null
+          review_status?: string
+          reviewed_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          case_reference_code?: string
+          contribution_type?: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          moderation_note?: string | null
+          review_status?: string
+          reviewed_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "case_audit_submissions_case_reference_code_fkey"
+            columns: ["case_reference_code"]
+            isOneToOne: false
+            referencedRelation: "reports"
+            referencedColumns: ["reference_code"]
+          },
+        ]
+      }
       report_submission_limits: {
         Row: {
           fingerprint_hash: string
@@ -198,6 +262,15 @@ export type Database = {
           summary: string
           title: string
         }[]
+      }
+      submit_case_audit: {
+        Args: {
+          p_case_reference: string
+          p_contribution_type: string
+          p_fingerprint_hash: string
+          p_message: string
+        }
+        Returns: Json
       }
       submit_community_report: {
         Args: { p_fingerprint_hash: string; p_report: Json }

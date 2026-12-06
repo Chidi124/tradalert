@@ -8,4 +8,5 @@
 - [x] Add an Admin link to the desktop and mobile navigation.
 - [x] Grant the admin role to the registered administrator account.
 
-Account decision: sign-in accounts only; do not create user profile data.
+Account decision: sign-in accounts only; do not create user profile data.- [ ] Add anonymous, moderated public audit submissions to each public case; include support, current updates, and concerns.
+- [ ] Add administrator review controls for audit submissions and tests.
